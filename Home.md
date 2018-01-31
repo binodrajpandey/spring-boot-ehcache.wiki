@@ -1,4 +1,13 @@
 ### How second level cache works?
+1. Hibernate have first level cache mechanism by default which can’t be disabled, however it can be evicted from the cache.
+2. Hibernate first level cache is of session scoped, so when the session closed it loads data from database again.
+3. Hibernate second level cache has session factory scoped ie. Data will be cached until the time to live time elapsed.
+4. Hibernate second level caching have support for method level caching as well as entity level caching mechanism.
+### Method level caching
+5. If the method is annotated with @Cacheable, the returned value of a method is cached, and for successive call to that method, data will be returned through cache. So, Actual method will not be called. You can give key name for that cache but it is optional.
+6. If you want to evict data from cache you can annotate the method with @CacheEvict which will remove one or all the data for given cache based on your argument given in @CacheEvict method.
+7. If you want to change the content of the cache but not evict, you can annotate method with @CachePut. The method will always executed and the result will be stored in a cache.
+### Entity Level Caching
 1. Whenever hibernate session try to load an entity, the very first place it look for cached copy of entity in first level cache (associated with particular hibernate session).
 2. If cached copy of entity is present in first level cache, it is returned as result of load method.
 3. If there is no cached entity in first level cache, then second level cache is looked up for cached entity.
